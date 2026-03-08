@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; media-src 'self' file: blob:;">
+  <title>Soundboard Studio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-theme="dark">
+  <div id="app">
+    <header class="header">
+      <h1 class="logo">Soundboard Studio</h1>
+      <div class="header-actions">
+        <div class="search-box">
+          <input type="text" id="search-input" placeholder="Rechercher..." />
+        </div>
+        <select id="category-filter">
+          <option value="">Toutes les catégories</option>
+        </select>
+        <div class="volume-control">
+          <label for="volume-slider">Volume</label>
+          <input type="range" id="volume-slider" min="0" max="100" value="100" />
+        </div>
+        <div class="output-device-control" title="Choisir un câble virtuel (ex. BlackHole) pour que le soundboard sorte dans le micro (Discord, OBS…)">
+          <label for="output-device">Sortie</label>
+          <select id="output-device">
+            <option value="">Par défaut</option>
+          </select>
+        </div>
+        <div class="output-device-control" title="Micro utilisé pour l'enregistrement (Record)">
+          <label for="input-device">Micro</label>
+          <select id="input-device">
+            <option value="">Par défaut</option>
+          </select>
+        </div>
+        <button id="btn-add" class="btn btn-primary">+ Add Sound</button>
+        <button id="btn-record" class="btn btn-record" title="Enregistrer depuis le micro">🎙 Record</button>
+        <button id="btn-theme" class="btn btn-secondary" title="Basculer le thème">☀ / ☽</button>
+      </div>
+    </header>
+    <main class="main">
+      <div id="sounds-grid" class="sounds-grid"></div>
+      <div id="empty-state" class="empty-state">
+        <p>Aucun son dans la bibliothèque</p>
+        <p class="hint">Add Sound : importer des fichiers · Record : enregistrer au micro</p>
+      </div>
+    </main>
+    <footer class="footer">
+      <span id="sound-count">0 sons</span>
+    </footer>
+  </div>
+
+  <div id="modal-record" class="modal hidden">
+    <div class="modal-content">
+      <h3>Enregistrement micro</h3>
+      <p id="record-status">Cliquez sur Démarrer pour enregistrer</p>
+      <div class="record-visual" id="record-visual"></div>
+      <input type="text" id="record-name" placeholder="Nom de l'enregistrement" />
+      <div class="modal-actions">
+        <button id="record-start" class="btn btn-primary">● Démarrer</button>
+        <button id="record-stop" class="btn btn-danger" disabled>■ Arrêter</button>
+        <button id="record-cancel" class="btn btn-secondary">Annuler</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-shortcut" class="modal hidden">
+    <div class="modal-content">
+      <h3>Raccourci clavier pour ce son</h3>
+      <p id="modal-sound-name" class="modal-sound-label"></p>
+      <p class="modal-hint">Appuyez sur la combinaison de touches souhaitée (ex. Ctrl+Shift+1). Le son se lancera même si l’app est en arrière-plan.</p>
+      <input type="text" id="shortcut-input" placeholder="Appuyez sur les touches..." readonly />
+      <div class="modal-actions">
+        <button id="modal-cancel" class="btn btn-secondary">Annuler</button>
+        <button id="modal-remove-shortcut" class="btn btn-secondary" title="Retirer le raccourci">Supprimer</button>
+        <button id="modal-save" class="btn btn-primary">Enregistrer</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="modules/audioManager.js"></script>
+  <script src="renderer.js"></script>
+</body>
+</html>

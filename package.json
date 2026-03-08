@@ -1,0 +1,15 @@
+{
+  "name": "soundboard-studio",
+  "version": "1.0.0",
+  "description": "Application desktop Soundboard - jouer des sons avec raccourcis clavier",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron ."
+  },
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^28.0.0"
+  }
+}
