@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Build / Electron
+out/
+dist/
+*.asar
+
+# Logs & debug
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env
+.env
+.env.local
